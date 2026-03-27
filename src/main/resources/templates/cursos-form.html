@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulario de curso')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('cursos')}"></nav>
+
+    <!-- Este formulario se usa para crear y editar cursos. -->
+    <section class="panel" style="max-width: 920px; margin-inline: auto;">
+        <span class="section-label" th:text="${(modoEdicion != null and modoEdicion) ? 'Editar' : 'Nuevo'}">Nuevo</span>
+        <h1 th:text="${(modoEdicion != null and modoEdicion) ? 'Editar curso' : 'Nuevo curso'}">Nuevo curso</h1>
+        <p class="header-copy">Completa la informacion del curso. El id debe tener como maximo 4 digitos.</p>
+
+        <form class="stack" th:action="@{/cursos/guardar}" th:object="${curso}" method="post">
+            <div th:replace="~{fragments/layout :: csrfField}"></div>
+
+            <!-- Grilla con los datos basicos del curso. -->
+            <div class="form-grid">
+                <div>
+                    <!-- El id del curso es manual y debe quedar dentro del rango permitido. -->
+                    <label for="id">Id del curso</label>
+                    <input id="id" type="number" min="1" max="9999" th:field="*{id}" th:readonly="${modoEdicion != null and modoEdicion}">
+                    <p class="error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></p>
+                </div>
+
+                <div class="field-full">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}">
+                    <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+                </div>
+
+                <div class="field-full">
+                    <label for="descripcion">Descripcion</label>
+                    <textarea id="descripcion" th:field="*{descripcion}"></textarea>
+                    <p class="error" th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></p>
+                </div>
+            </div>
+
+            <!-- Botones para guardar o volver a la lista. -->
+            <div class="actions">
+                <button class="btn" type="submit">Guardar</button>
+                <a class="btn btn-secondary" th:href="@{/cursos}">Volver</a>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

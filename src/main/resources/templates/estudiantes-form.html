@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Formulario de estudiante')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('estudiantes')}"></nav>
+
+    <!-- Este formulario sirve tanto para crear como para editar estudiantes. -->
+    <section class="panel" style="max-width: 900px; margin-inline: auto;">
+        <span class="section-label" th:text="${(modoEdicion != null and modoEdicion) ? 'Editar' : 'Nuevo'}">Nuevo</span>
+        <h1 th:text="${(modoEdicion != null and modoEdicion) ? 'Editar estudiante' : 'Nuevo estudiante'}">Nuevo estudiante</h1>
+        <p class="header-copy">Completa los datos del estudiante.</p>
+
+        <form class="stack" th:action="@{/estudiantes/guardar}" th:object="${estudiante}" method="post">
+            <div th:replace="~{fragments/layout :: csrfField}"></div>
+            <!-- El id queda oculto porque Spring lo usa al editar un registro existente. -->
+            <input type="hidden" th:field="*{id}">
+
+            <!-- Aqui aparecen errores generales que no pertenecen a un solo campo. -->
+            <div class="alert alert-error" th:if="${#fields.hasGlobalErrors()}">
+                <p th:each="error : ${#fields.globalErrors()}" th:text="${error}" style="margin: 0;"></p>
+            </div>
+
+            <!-- Grilla principal con los datos del estudiante. -->
+            <div class="form-grid">
+                <div>
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}">
+                    <p class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></p>
+                </div>
+
+                <div>
+                    <label for="apellido">Apellido</label>
+                    <input id="apellido" type="text" th:field="*{apellido}">
+                    <p class="error" th:if="${#fields.hasErrors('apellido')}" th:errors="*{apellido}"></p>
+                </div>
+
+                <div class="field-full">
+                    <label for="correo">Correo</label>
+                    <input id="correo" type="email" th:field="*{correo}">
+                    <p class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></p>
+                </div>
+
+                <div class="field-full">
+                    <label for="rut">Rut</label>
+                    <input id="rut" type="text" th:field="*{rut}" placeholder="Ej: 12345678-9">
+                    <p class="error" th:if="${#fields.hasErrors('rut')}" th:errors="*{rut}"></p>
+                </div>
+
+                <div class="field-full">
+                    <!-- Esta lista permite asignar uno o varios cursos al estudiante. -->
+                    <label for="cursos">Cursos</label>
+                    <select id="cursos" name="cursoIds" multiple>
+                        <option th:each="curso : ${cursosDisponibles}"
+                                th:value="${curso.id}"
+                                th:selected="${estudiante.cursos != null and #lists.contains(estudiante.cursos.![id], curso.id)}"
+                                th:text="${curso.nombre}">Curso</option>
+                    </select>
+                    <div class="field-hint">Puedes seleccionar uno o varios cursos.</div>
+                </div>
+            </div>
+
+            <!-- Botones finales del formulario. -->
+            <div class="actions">
+                <button class="btn" type="submit">Guardar</button>
+                <a class="btn btn-secondary" th:href="@{/estudiantes}">Volver</a>
+            </div>
+        </form>
+    </section>
+</div>
+</body>
+</html>

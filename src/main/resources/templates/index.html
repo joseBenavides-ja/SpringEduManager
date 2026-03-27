@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Inicio')}"></head>
+<body>
+<div class="page">
+    <!-- Reutilizamos la barra superior comun del sistema. -->
+    <nav th:replace="~{fragments/layout :: nav('inicio')}"></nav>
+    <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+    <!-- Panel de bienvenida con una descripcion general del proyecto. -->
+    <div class="panel">
+        <span class="section-label">Proyecto academico</span>
+        <h1 style="margin-top: 8px;">Bienvenido a SpringEduManager</h1>
+        <p class="header-copy">
+            Esta aplicacion permite administrar estudiantes, cursos y evaluaciones.
+            Fue desarrollada con Spring Boot, Thymeleaf, JPA y MySQL.
+        </p>
+    </div>
+
+    <!-- Formulario simple para buscar estudiantes, cursos o evaluaciones desde la portada. -->
+    <section class="panel" style="max-width: 700px;">
+        <span class="section-label">Busqueda rapida</span>
+        <h2 style="margin-top: 8px; color: #1f4e79;">Buscar un registro</h2>
+        <p class="header-copy">Puedes buscar por rut de estudiante, id de curso o id de evaluacion.</p>
+
+        <form class="stack" th:action="@{/buscar}" method="post">
+            <div th:replace="~{fragments/layout :: csrfField}"></div>
+
+            <div class="form-grid">
+                <div>
+                    <label for="tipoBusqueda">Buscar por</label>
+                    <select id="tipoBusqueda" name="tipoBusqueda">
+                        <option value="rut">Rut de estudiante</option>
+                        <option value="curso">Id de curso</option>
+                        <option value="evaluacion">Id de evaluacion</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="valorBusqueda">Valor</label>
+                    <input id="valorBusqueda" name="valorBusqueda" type="text" placeholder="Ej: 19543210-6 o 1001 o 3">
+                </div>
+            </div>
+
+            <div class="actions">
+                <button class="btn" type="submit">Buscar</button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Tarjetas con cantidades generales para tener una vista rapida del sistema. -->
+    <section class="stats">
+        <div class="card">
+            <span class="kpi-label">Estudiantes</span>
+            <strong class="kpi-value" th:text="${totalEstudiantes}">0</strong>
+            <div class="kpi-foot">Total registrados</div>
+        </div>
+        <div class="card">
+            <span class="kpi-label">Cursos</span>
+            <strong class="kpi-value" th:text="${totalCursos}">0</strong>
+            <div class="kpi-foot">Total disponibles</div>
+        </div>
+        <div class="card">
+            <span class="kpi-label">Evaluaciones</span>
+            <strong class="kpi-value" th:text="${totalEvaluaciones}">0</strong>
+            <div class="kpi-foot">Total registradas</div>
+        </div>
+    </section>
+
+    <!-- Accesos rapidos a los tres modulos principales del proyecto. -->
+    <section class="modules">
+        <div class="module">
+            <h2>Estudiantes</h2>
+            <p>Permite registrar y editar estudiantes.</p>
+            <div class="module-actions">
+                <a class="btn" th:href="@{/estudiantes}">Ver estudiantes</a>
+            </div>
+        </div>
+        <div class="module">
+            <h2>Cursos</h2>
+            <p>Permite crear y administrar cursos.</p>
+            <div class="module-actions">
+                <a class="btn" th:href="@{/cursos}">Ver cursos</a>
+            </div>
+        </div>
+        <div class="module">
+            <h2>Evaluaciones</h2>
+            <p>Permite registrar evaluaciones por estudiante y curso.</p>
+            <div class="module-actions">
+                <a class="btn" th:href="@{/evaluaciones}">Ver evaluaciones</a>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

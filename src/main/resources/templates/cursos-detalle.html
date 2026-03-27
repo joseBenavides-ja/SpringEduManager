@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle de curso')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('cursos')}"></nav>
+
+    <!-- Vista de detalle de un curso en particular. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Detalle de curso</span>
+                <h1 th:text="${curso.nombre}">Curso</h1>
+                <p class="header-copy" th:text="${curso.descripcion}">Descripcion</p>
+            </div>
+            <a class="btn btn-secondary" th:href="@{/cursos}">Volver</a>
+        </div>
+
+        <!-- Resumen con informacion general del curso. -->
+        <div class="simple-box" style="margin-bottom: 20px;">
+            <p><strong>Id del curso:</strong> <span th:text="${curso.id}">1001</span></p>
+            <p><strong>Alumnos inscritos:</strong> <span th:text="${#lists.size(estudiantes)}">0</span></p>
+        </div>
+
+        <!-- Tabla con los estudiantes que pertenecen a este curso. -->
+        <div class="table-shell" th:if="${not #lists.isEmpty(estudiantes)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Rut</th>
+                    <th>Correo</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="estudiante : ${estudiantes}">
+                    <td th:text="${estudiante.id}">1</td>
+                    <td th:text="${estudiante.nombre + ' ' + estudiante.apellido}">Alumno</td>
+                    <td th:text="${estudiante.rut}">12345678-9</td>
+                    <td th:text="${estudiante.correo}">correo</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="empty" th:if="${#lists.isEmpty(estudiantes)}">
+            No hay alumnos inscritos en este curso.
+        </p>
+    </section>
+</div>
+</body>
+</html>

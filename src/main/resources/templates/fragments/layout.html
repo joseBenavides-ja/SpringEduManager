@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(pageTitle)">
+    <!-- Este fragmento define la parte comun del <head> para todas las paginas. -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${pageTitle}">SpringEduManager</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            color: #333333;
+            margin: 0;
+        }
+
+        .page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .topbar {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+
+        .site-title {
+            margin: 0 0 10px 0;
+            color: #1f4e79;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .nav-link,
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 4px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .nav-link {
+            background-color: #e9ecef;
+            color: #333333;
+        }
+
+        .nav-link.active {
+            background-color: #1f4e79;
+            color: #ffffff;
+        }
+
+        .logout-form {
+            margin-top: 12px;
+        }
+
+        .panel {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+        .header h1 {
+            margin: 0;
+            color: #1f4e79;
+        }
+
+        .header-copy {
+            margin: 8px 0 0 0;
+            color: #666666;
+        }
+
+        .section-label {
+            font-size: 12px;
+            font-weight: bold;
+            color: #666666;
+            text-transform: uppercase;
+        }
+
+        .btn {
+            background-color: #1f4e79;
+            color: #ffffff;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: #ffffff;
+        }
+
+        .btn-danger {
+            background-color: #c0392b;
+            color: #ffffff;
+        }
+
+        .stats,
+        .modules,
+        .summary-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .stats {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        .modules,
+        .summary-grid {
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        }
+
+        .card,
+        .module,
+        .summary-item {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        .kpi-label {
+            color: #666666;
+        }
+
+        .kpi-value {
+            display: block;
+            font-size: 32px;
+            font-weight: bold;
+            margin-top: 8px;
+            color: #1f4e79;
+        }
+
+        .kpi-foot {
+            margin-top: 8px;
+            color: #666666;
+        }
+
+        .module h2,
+        .summary-item strong {
+            margin-top: 0;
+            color: #1f4e79;
+        }
+
+        .module-actions,
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .table-shell {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #dddddd;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f0f2f5;
+        }
+
+        .stack {
+            display: grid;
+            gap: 16px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 10px;
+            border: 1px solid #cccccc;
+            border-radius: 4px;
+            font: inherit;
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        select[multiple] {
+            min-height: 140px;
+        }
+
+        .field-hint {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #666666;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .empty {
+            color: #666666;
+            margin: 0;
+        }
+
+        .simple-box {
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        @media (max-width: 700px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<!-- Este bloque representa la barra superior que se reutiliza en todas las vistas privadas. -->
+<div th:fragment="nav(activePage)" class="topbar">
+    <h2 class="site-title">SpringEduManager</h2>
+    <nav class="main-nav">
+        <a class="nav-link" th:classappend="${activePage == 'inicio'} ? ' active'" th:href="@{/}">Inicio</a>
+        <a class="nav-link" th:classappend="${activePage == 'estudiantes'} ? ' active'" th:href="@{/estudiantes}">Estudiantes</a>
+        <a class="nav-link" th:classappend="${activePage == 'cursos'} ? ' active'" th:href="@{/cursos}">Cursos</a>
+        <a class="nav-link" th:classappend="${activePage == 'evaluaciones'} ? ' active'" th:href="@{/evaluaciones}">Evaluaciones</a>
+    </nav>
+    <form class="logout-form" th:action="@{/logout}" method="post">
+        <div th:replace="~{fragments/layout :: csrfField}"></div>
+        <button class="btn btn-secondary" type="submit">Cerrar sesion</button>
+    </form>
+</div>
+
+<!-- Este fragmento muestra mensajes breves de exito o error despues de una accion. -->
+<div th:fragment="flashMessages" th:remove="tag">
+    <div class="alert alert-success" th:if="${mensajeExito}" th:text="${mensajeExito}"></div>
+    <div class="alert alert-error" th:if="${mensajeError}" th:text="${mensajeError}"></div>
+</div>
+
+<!-- Este campo oculto agrega el token CSRF para proteger formularios POST. -->
+<div th:fragment="csrfField" th:remove="tag">
+    <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+</div>
+</body>
+</html>

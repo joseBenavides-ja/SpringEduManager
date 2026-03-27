@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle de estudiante')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('estudiantes')}"></nav>
+
+    <!-- Ficha de detalle de un estudiante. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Detalle de estudiante</span>
+                <h1 th:text="${estudiante.nombre + ' ' + estudiante.apellido}">Estudiante</h1>
+                <p class="header-copy">Ficha completa del estudiante con sus cursos y evaluaciones.</p>
+            </div>
+            <a class="btn btn-secondary" th:href="@{/estudiantes}">Volver</a>
+        </div>
+
+        <!-- Resumen con los datos principales del estudiante. -->
+        <div class="simple-box" style="margin-bottom: 20px;">
+            <p><strong>Id:</strong> <span th:text="${estudiante.id}">1</span></p>
+            <p><strong>Correo:</strong> <span th:text="${estudiante.correo}">correo</span></p>
+            <p><strong>Rut:</strong> <span th:text="${estudiante.rut}">12345678-9</span></p>
+            <p>
+                <strong>Cursos:</strong>
+                <span th:if="${#lists.isEmpty(estudiante.cursos)}">Sin cursos inscritos</span>
+                <span th:if="${not #lists.isEmpty(estudiante.cursos)}"
+                      th:text="${#strings.listJoin(estudiante.cursos.![nombre], ', ')}">Curso 1</span>
+            </p>
+        </div>
+
+        <!-- Tabla con todas las evaluaciones realizadas por el estudiante. -->
+        <div class="simple-box">
+            <h2 style="margin-top: 0; color: #1f4e79;">Evaluaciones realizadas</h2>
+            <div class="table-shell" th:if="${not #lists.isEmpty(evaluaciones)}">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Titulo</th>
+                        <th>Curso</th>
+                        <th>Fecha</th>
+                        <th>Nota</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="evaluacion : ${evaluaciones}">
+                        <td th:text="${evaluacion.id}">1</td>
+                        <td th:text="${evaluacion.titulo}">Prueba</td>
+                        <td th:text="${evaluacion.curso.nombre}">Curso</td>
+                        <td th:text="${evaluacion.fecha}">2026-03-20</td>
+                        <td th:text="${evaluacion.nota}">6.0</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="empty" th:if="${#lists.isEmpty(evaluaciones)}">
+                Este estudiante aun no tiene evaluaciones registradas.
+            </p>
+        </div>
+    </section>
+</div>
+</body>
+</html>

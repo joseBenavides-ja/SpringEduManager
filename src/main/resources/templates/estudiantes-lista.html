@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SpringEduManager | Estudiantes')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('estudiantes')}"></nav>
+
+    <!-- Tabla principal con todos los estudiantes registrados. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Modulo de estudiantes</span>
+                <h1>Lista de estudiantes</h1>
+                <p class="header-copy">Aqui se muestran todos los estudiantes registrados. Haz clic en el id para ver su ficha.</p>
+            </div>
+            <a class="btn" th:href="@{/estudiantes/nuevo}">Nuevo estudiante</a>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- Si hay estudiantes, mostramos la tabla completa. -->
+        <div class="table-shell" th:if="${not #lists.isEmpty(estudiantes)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre completo</th>
+                    <th>Correo</th>
+                    <th>Rut</th>
+                    <th>Cursos asignados</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="estudiante : ${estudiantes}">
+                    <td>
+                        <!-- El id lleva a la ficha detallada del estudiante. -->
+                        <a th:href="@{/estudiantes/detalle/{id}(id=${estudiante.id})}" th:text="${estudiante.id}">1</a>
+                    </td>
+                    <td th:text="${estudiante.nombre + ' ' + estudiante.apellido}">Nombre Apellido</td>
+                    <td th:text="${estudiante.correo}">correo@example.com</td>
+                    <td th:text="${estudiante.rut}">12345678-9</td>
+                    <td>
+                        <span th:if="${#lists.isEmpty(estudiante.cursos)}">Sin cursos asignados</span>
+                        <span th:if="${not #lists.isEmpty(estudiante.cursos)}"
+                              th:text="${#strings.listJoin(estudiante.cursos.![nombre], ', ')}">Curso 1, Curso 2</span>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-secondary" th:href="@{/estudiantes/editar/{id}(id=${estudiante.id})}">Editar</a>
+                            <form th:action="@{/estudiantes/eliminar/{id}(id=${estudiante.id})}" method="post">
+                                <div th:replace="~{fragments/layout :: csrfField}"></div>
+                                <button class="btn btn-danger" type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Si la lista esta vacia, avisamos con un mensaje simple. -->
+        <p class="empty" th:if="${#lists.isEmpty(estudiantes)}">
+            No hay estudiantes registrados.
+        </p>
+    </section>
+</div>
+</body>
+</html>

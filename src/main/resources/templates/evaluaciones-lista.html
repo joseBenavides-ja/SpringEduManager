@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SpringEduManager | Evaluaciones')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('evaluaciones')}"></nav>
+
+    <!-- Lista agrupada de evaluaciones para evitar repetir una fila por cada alumno. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Modulo de evaluaciones</span>
+                <h1>Lista de evaluaciones</h1>
+                <p class="header-copy">Aqui se muestran las evaluaciones agrupadas. Haz clic en el id para ver los resultados por alumno.</p>
+            </div>
+            <a class="btn" th:href="@{/evaluaciones/nuevo}">Nueva evaluacion</a>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- La tabla muestra un resumen por evaluacion agrupada. -->
+        <div class="table-shell" th:if="${not #lists.isEmpty(evaluaciones)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titulo</th>
+                    <th>Cantidad de alumnos</th>
+                    <th>Curso</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="evaluacion : ${evaluaciones}">
+                    <td>
+                        <!-- El id abre el detalle con todos los alumnos que rindieron esa evaluacion. -->
+                        <a th:href="@{/evaluaciones/detalle/{id}(id=${evaluacion.idReferencia})}"
+                           th:text="${evaluacion.idReferencia}">1</a>
+                    </td>
+                    <td th:text="${evaluacion.titulo}">Prueba 1</td>
+                    <td th:text="${evaluacion.cantidadAlumnos}">3</td>
+                    <td th:text="${evaluacion.curso}">Curso</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="empty" th:if="${#lists.isEmpty(evaluaciones)}">
+            No hay evaluaciones registradas.
+        </p>
+    </section>
+</div>
+</body>
+</html>

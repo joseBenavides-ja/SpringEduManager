@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Login')}"></head>
+<body>
+<div class="page" style="max-width: 500px; padding-top: 40px;">
+    <div class="panel">
+        <!-- Pantalla de acceso al sistema. -->
+        <h1 style="margin-top: 0;">Iniciar sesion</h1>
+        <p class="header-copy">Ingresa para acceder al sistema.</p>
+
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- Formulario basico de login manejado por Spring Security. -->
+        <form class="stack" th:action="@{/login}" method="post">
+            <div th:replace="~{fragments/layout :: csrfField}"></div>
+
+            <div>
+                <label for="username">Usuario</label>
+                <input id="username" name="username" type="text" required>
+            </div>
+
+            <div>
+                <label for="password">Contrasena</label>
+                <input id="password" name="password" type="password" required>
+            </div>
+
+            <button class="btn" type="submit">Ingresar</button>
+        </form>
+
+        <!-- Datos de ejemplo para probar el proyecto sin crear usuarios nuevos. -->
+        <div class="simple-box" style="margin-top: 16px;">
+            <strong>Usuario de prueba</strong>
+            <p style="margin-bottom: 0;">admin / admin123</p>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Resultados de busqueda')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('inicio')}"></nav>
+
+    <!-- Esta vista cambia su contenido segun el tipo de busqueda realizada. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Busqueda</span>
+                <h1>Resultado encontrado</h1>
+                <p class="header-copy">Aqui se muestra toda la informacion relacionada con la busqueda.</p>
+            </div>
+            <a class="btn btn-secondary" th:href="@{/}">Volver al inicio</a>
+        </div>
+
+        <!-- Resultado cuando la busqueda fue por estudiante. -->
+        <div th:if="${tipoResultado == 'estudiante'}" class="stack">
+            <!-- Datos generales del estudiante encontrado. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Datos del estudiante</h2>
+                <p><strong>Id:</strong> <span th:text="${estudianteEncontrado.id}">1</span></p>
+                <p><strong>Nombre:</strong> <span th:text="${estudianteEncontrado.nombre + ' ' + estudianteEncontrado.apellido}">Alumno</span></p>
+                <p><strong>Correo:</strong> <span th:text="${estudianteEncontrado.correo}">correo</span></p>
+                <p><strong>Rut:</strong> <span th:text="${estudianteEncontrado.rut}">12345678-9</span></p>
+                <p>
+                    <strong>Cursos:</strong>
+                    <span th:if="${#lists.isEmpty(estudianteEncontrado.cursos)}">Sin cursos inscritos</span>
+                    <span th:if="${not #lists.isEmpty(estudianteEncontrado.cursos)}"
+                          th:text="${#strings.listJoin(estudianteEncontrado.cursos.![nombre], ', ')}">Curso 1</span>
+                </p>
+            </div>
+
+            <!-- Evaluaciones asociadas a ese estudiante. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Evaluaciones realizadas</h2>
+                <div class="table-shell" th:if="${not #lists.isEmpty(evaluacionesDelEstudiante)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Titulo</th>
+                            <th>Curso</th>
+                            <th>Fecha</th>
+                            <th>Nota</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="evaluacion : ${evaluacionesDelEstudiante}">
+                            <td th:text="${evaluacion.id}">1</td>
+                            <td th:text="${evaluacion.titulo}">Prueba</td>
+                            <td th:text="${evaluacion.curso.nombre}">Curso</td>
+                            <td th:text="${evaluacion.fecha}">2026-03-20</td>
+                            <td th:text="${evaluacion.nota}">6.0</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty" th:if="${#lists.isEmpty(evaluacionesDelEstudiante)}">Este estudiante aun no tiene evaluaciones registradas.</p>
+            </div>
+        </div>
+
+        <!-- Resultado cuando la busqueda fue por curso. -->
+        <div th:if="${tipoResultado == 'curso'}" class="stack">
+            <!-- Datos principales del curso encontrado. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Datos del curso</h2>
+                <p><strong>Id:</strong> <span th:text="${cursoEncontrado.id}">1001</span></p>
+                <p><strong>Nombre:</strong> <span th:text="${cursoEncontrado.nombre}">Curso</span></p>
+                <p><strong>Descripcion:</strong> <span th:text="${cursoEncontrado.descripcion}">Descripcion</span></p>
+            </div>
+
+            <!-- Lista de estudiantes que pertenecen a ese curso. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Estudiantes inscritos</h2>
+                <div class="table-shell" th:if="${not #lists.isEmpty(estudiantesDelCurso)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Rut</th>
+                            <th>Correo</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="estudiante : ${estudiantesDelCurso}">
+                            <td th:text="${estudiante.id}">1</td>
+                            <td th:text="${estudiante.nombre + ' ' + estudiante.apellido}">Alumno</td>
+                            <td th:text="${estudiante.rut}">12345678-9</td>
+                            <td th:text="${estudiante.correo}">correo</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty" th:if="${#lists.isEmpty(estudiantesDelCurso)}">No hay estudiantes inscritos en este curso.</p>
+            </div>
+        </div>
+
+        <!-- Resultado cuando la busqueda fue por evaluacion. -->
+        <div th:if="${tipoResultado == 'evaluacion'}" class="stack">
+            <!-- Resumen de la evaluacion usada como referencia. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Datos de la evaluacion</h2>
+                <p><strong>Referencia buscada:</strong> <span th:text="${evaluacionEncontrada.id}">1</span></p>
+                <p><strong>Titulo:</strong> <span th:text="${evaluacionEncontrada.titulo}">Prueba</span></p>
+                <p><strong>Curso:</strong> <span th:text="${evaluacionEncontrada.curso.nombre}">Curso</span></p>
+                <p><strong>Fecha:</strong> <span th:text="${evaluacionEncontrada.fecha}">2026-03-20</span></p>
+            </div>
+
+            <!-- Lista de alumnos que rindieron esa misma evaluacion. -->
+            <div class="simple-box">
+                <h2 style="margin-top: 0; color: #1f4e79;">Alumnos que realizaron esta evaluacion</h2>
+                <div class="table-shell" th:if="${not #lists.isEmpty(resultadosEvaluacion)}">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Estudiante</th>
+                            <th>Rut</th>
+                            <th>Nota</th>
+                            <th>Fecha</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr th:each="resultado : ${resultadosEvaluacion}">
+                            <td th:text="${resultado.id}">1</td>
+                            <td th:text="${resultado.estudiante.nombre + ' ' + resultado.estudiante.apellido}">Alumno</td>
+                            <td th:text="${resultado.estudiante.rut}">12345678-9</td>
+                            <td th:text="${resultado.nota}">6.0</td>
+                            <td th:text="${resultado.fecha}">2026-03-20</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="empty" th:if="${#lists.isEmpty(resultadosEvaluacion)}">No hay resultados asociados a esta evaluacion.</p>
+            </div>
+        </div>
+    </section>
+</div>
+</body>
+</html>

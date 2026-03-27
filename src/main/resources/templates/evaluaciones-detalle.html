@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detalle de evaluacion')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('evaluaciones')}"></nav>
+
+    <!-- Vista detallada de una evaluacion agrupada. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Detalle de evaluacion</span>
+                <h1 th:text="${evaluacion.titulo}">Evaluacion</h1>
+                <p class="header-copy">
+                    Curso:
+                    <strong th:text="${evaluacion.curso.nombre}">Curso</strong>
+                </p>
+            </div>
+            <a class="btn btn-secondary" th:href="@{/evaluaciones}">Volver</a>
+        </div>
+
+        <!-- Resumen breve de la evaluacion seleccionada. -->
+        <div class="simple-box" style="margin-bottom: 20px;">
+            <p><strong>Id de referencia:</strong> <span th:text="${evaluacion.id}">1</span></p>
+            <p><strong>Cantidad de alumnos:</strong> <span th:text="${#lists.size(resultados)}">0</span></p>
+        </div>
+
+        <!-- Tabla con todos los alumnos que realizaron esta evaluacion y sus resultados. -->
+        <div class="table-shell" th:if="${not #lists.isEmpty(resultados)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Rut</th>
+                    <th>Fecha</th>
+                    <th>Nota</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="resultado : ${resultados}">
+                    <td th:text="${resultado.estudiante.nombre + ' ' + resultado.estudiante.apellido}">Alumno</td>
+                    <td th:text="${resultado.estudiante.rut}">12345678-9</td>
+                    <td th:text="${resultado.fecha}">2026-03-26</td>
+                    <td th:text="${resultado.nota}">6.0</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="empty" th:if="${#lists.isEmpty(resultados)}">
+            No hay alumnos asociados a esta evaluacion.
+        </p>
+    </section>
+</div>
+</body>
+</html>

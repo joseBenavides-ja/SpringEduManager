@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('SpringEduManager | Cursos')}"></head>
+<body>
+<div class="page">
+    <nav th:replace="~{fragments/layout :: nav('cursos')}"></nav>
+
+    <!-- Tabla principal con todos los cursos del sistema. -->
+    <section class="panel">
+        <div class="header">
+            <div>
+                <span class="section-label">Modulo de cursos</span>
+                <h1>Lista de cursos</h1>
+                <p class="header-copy">Aqui se muestran los cursos registrados. Haz clic en el id para ver los alumnos inscritos.</p>
+            </div>
+            <a class="btn" th:href="@{/cursos/nuevo}">Nuevo curso</a>
+        </div>
+
+        <div th:replace="~{fragments/layout :: flashMessages}"></div>
+
+        <!-- Mostramos la tabla solo cuando existen cursos cargados. -->
+        <div class="table-shell" th:if="${not #lists.isEmpty(cursos)}">
+            <table>
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Descripcion</th>
+                    <th>Acciones</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="curso : ${cursos}">
+                    <td>
+                        <!-- El id abre la pantalla con los alumnos inscritos en ese curso. -->
+                        <a th:href="@{/cursos/detalle/{id}(id=${curso.id})}" th:text="${curso.id}">1</a>
+                    </td>
+                    <td th:text="${curso.nombre}">Java</td>
+                    <td th:text="${curso.descripcion}">Curso introductorio</td>
+                    <td>
+                        <div class="actions">
+                            <a class="btn btn-secondary" th:href="@{/cursos/editar/{id}(id=${curso.id})}">Editar</a>
+                            <form th:action="@{/cursos/eliminar/{id}(id=${curso.id})}" method="post">
+                                <div th:replace="~{fragments/layout :: csrfField}"></div>
+                                <button class="btn btn-danger" type="submit">Eliminar</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <p class="empty" th:if="${#lists.isEmpty(cursos)}">
+            No hay cursos registrados.
+        </p>
+    </section>
+</div>
+</body>
+</html>
