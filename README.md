@@ -82,4 +82,4 @@ mvn test
 
 ## Nota
 
-El proyecto fue organizado y comentado con un estilo sencillo para que pueda ser leido y explicado por alguien que esta aprendiendo Spring.
+En este proyecto se cumple con lo solicitado en la consigna principal: desarrollar una aplicacion web academica con Spring Boot, MVC, Thymeleaf, JPA y MySQL para gestionar estudiantes, cursos y evaluaciones de forma integrada.
